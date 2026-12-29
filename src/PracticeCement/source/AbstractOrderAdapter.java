@@ -1,4 +1,6 @@
-package PracticeCement;
+package PracticeCement.source;
+
+import PracticeCement.entity.Order;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -6,10 +8,12 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AdapterWithoutExpansion implements OrderSource{
-    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+public abstract class AbstractOrderAdapter implements OrderSource {
 
+    private static final DateTimeFormatter FORMATTER =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
 
+    protected abstract String getDelimiter();
 
     @Override
     public List<Order> parse(List<String> lines) {
@@ -18,7 +22,7 @@ public class AdapterWithoutExpansion implements OrderSource{
             if (line == null || line.isBlank()) {
                 continue;
             }
-            String[] pieces = line.split("#");
+            String[] pieces = line.split(getDelimiter());
             if (pieces.length != 3) {
                 continue;
             }

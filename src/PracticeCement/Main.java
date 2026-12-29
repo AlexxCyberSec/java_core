@@ -1,17 +1,23 @@
 package PracticeCement;
 
+import PracticeCement.entity.Order;
+import PracticeCement.service.*;
+import PracticeCement.source.ChooseAdapter;
+import PracticeCement.source.OrderSource;
+
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
 public class Main {
 
-    private static final double PRICE_PER_KG   = 10.0;
+    private static final BigDecimal PRICE_PER_KG = new BigDecimal("10.0");
     private static final int START_DISCOUNT = 50;
-    private static final int DISCOUNT_STEP  = 5;
+    private static final int DISCOUNT_STEP = 5;
 
-    private static final Path INPUT_PATH  = Path.of("discount_day_without_ext");
+    private static final Path INPUT_PATH = Path.of("discount_day_without_ext");
     private static final Path OUTPUT_PATH = Path.of("result.txt");
 
     public static void main(String[] args) {

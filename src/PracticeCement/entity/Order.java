@@ -1,4 +1,4 @@
-package PracticeCement;
+package PracticeCement.entity;
 
 import java.time.LocalDateTime;
 
@@ -28,6 +28,6 @@ public class Order {
 
     @Override
     public String toString() {
-        return getNameOfCompany() + " | " + getTimeOfBid()  + " | " + getKg();
+        return getNameOfCompany() + " | " + getTimeOfBid() + " | " + getKg();
     }
 }
